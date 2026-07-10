@@ -1,67 +1,150 @@
 
 <html lang="fr">
+
 <head>
 <meta charset="UTF-8">
-<title>Quiz Civique France</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title> Droits et Devoirs - Quiz</title>
 
 <style>
+
 body{
-    font-family:Arial;
-    background:#f2f2f2;
+    font-family: Arial, sans-serif;
+    background:#704949;
     text-align:center;
-    padding:30px;
+}
+
+h3{
+    color:#0055a4;
+    font-size:28px;
 }
 
 #quiz{
-    width:600px;
+    background:rgb(65,96,104);
+    width:80%;
+    max-width:600px;
     margin:auto;
-    background:white;
     padding:20px;
     border-radius:10px;
-    box-shadow:0 0 10px gray;
 }
 
-button{
+#question{
+    font-size:20px;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+
+#answers button,
+#next{
+
     display:block;
-    width:100%;
-    margin:10px 0;
+    width:90%;
+    margin:10px auto;
     padding:12px;
-    font-size:16px;
+    border:none;
+    border-radius:5px;
     cursor:pointer;
+    font-size:16px;
+
 }
 
-button:hover{
-    background:#0055aa;
-    color:white;
+#answers button{
+
+background:#bea1a6;
+
 }
+
+
+#answers button:hover{
+
+background:#b2cf6e;
+
+}
+
 
 #next{
-    width:200px;
-    margin:auto;
-    background:green;
-    color:white;
+
+background:#01075a;
+color:white;
+
 }
+
+
+#progress-container{
+
+width:80%;
+max-width:600px;
+height:30px;
+background:#dda1a1;
+margin:30px auto;
+border-radius:20px;
+overflow:hidden;
+
+}
+
+
+#progress-bar{
+
+height:100%;
+width:0%;
+background:linear-gradient(90deg,red,orange,green);
+color:white;
+font-weight:bold;
+line-height:30px;
+transition:0.5s;
+
+}
+
+
 </style>
 
 </head>
 
+
 <body>
+
+
+<h1>Examin Civique 2026 </h1>
+
+
 
 <div id="quiz">
 
-<h2 id="question"></h2>
+
+<div id="question"></div>
+
 
 <div id="answers"></div>
 
-<button id="next">Question suivante</button>
 
-<h2 id="score"></h2>
+<button id="next" disabled>
+Question suivante
+</button>
+
 
 </div>
 
+
+
+<div id="progress-container">
+
+<div id="progress-bar">
+
+0%
+
+</div>
+
+</div>
+
+
+
 <script>
-const questions= [
-    {
+
+
+const questions = [
+
+  {
 question:"Qui nomme le Premier ministre ?",
 answers:["Le Président de la République","Le Sénat","Le maire"],
 correct:0
@@ -1197,91 +1280,235 @@ answers:["Le 9 mai","Le 8 mai","Le 14 juillet"],
 correct:0
 },
 ];
-let current=0;
-let score=0;
+
+
+
+let current = 0;
+let score = 0;
+
+
+
+function melanger(tableau){
+
+for(let i=tableau.length-1;i>0;i--){
+
+let j=Math.floor(Math.random()*(i+1));
+
+[tableau[i],tableau[j]]=
+[tableau[j],tableau[i]];
+
+}
+
+}
+
+
+
 
 function showQuestion(){
 
-document.getElementById("score").innerHTML="";
 
-let q=questions[current];
+let q = questions[current];
+
+
+let bonne = q.answers[q.correct];
+
+
+let reponses=[...q.answers];
+
+
+melanger(reponses);
+
+
+q.correct=reponses.indexOf(bonne);
+
+
 
 document.getElementById("question").innerHTML=
+
 (current+1)+". "+q.question;
+
+
 
 let html="";
 
-for(let i=0;i<q.answers.length;i++){
+
+reponses.forEach((rep,index)=>{
+
 
 html+=`
-<button onclick="check(${i})">
-${q.answers[i]}
+
+<button onclick="check(${index})">
+
+${rep}
+
 </button>
+
 `;
 
-}
+
+});
+
+
 
 document.getElementById("answers").innerHTML=html;
 
-}
 
-function check(answer){
+document.getElementById("next").disabled=true;
 
-    let buttons = document.querySelectorAll("#answers button");
-
-    // Désactiver tous les boutons
-    buttons.forEach(btn => btn.disabled = true);
-
-    if(answer === questions[current].correct){
-
-        // Bonne réponse → vert
-        buttons[answer].style.background = "green";
-        buttons[answer].style.color = "white";
-
-        score++;
-
-    }else{
-
-        // Mauvaise réponse → rouge
-        buttons[answer].style.background = "red";
-        buttons[answer].style.color = "white";
-
-        // Afficher la bonne réponse en vert
-        buttons[questions[current].correct].style.background = "green";
-        buttons[questions[current].correct].style.color = "white";
-
-    }
 
 }
+
+
+
+function check(index){
+
+
+let boutons=document.querySelectorAll("#answers button");
+
+
+boutons.forEach(b=>{
+
+b.disabled=true;
+
+});
+
+
+
+if(index===questions[current].correct){
+
+
+boutons[index].style.background="green";
+
+score++;
+
+
+}else{
+
+
+boutons[index].style.background="red";
+
+
+boutons[questions[current].correct]
+.style.background="green";
+
+
+}
+
+
+
+updateProgress();
+
+
+document.getElementById("next").disabled=false;
+
+
+}
+
+
 
 
 
 document.getElementById("next").onclick=function(){
 
+
 current++;
 
-if(current<questions.length){
+
+if(current < questions.length){
+
 
 showQuestion();
 
+
 }else{
 
-document.getElementById("quiz").innerHTML=
-`
-<h1>Examen terminé</h1>
 
-<h2>Votre score : ${score} / ${questions.length}</h2>
+document.getElementById("quiz").innerHTML=`
 
-<button onclick="location.reload()">Recommencer</button>
+<h1>✅ Examen terminé</h1>
+
+<h2>
+Votre score : ${score} / ${questions.length}
+</h2>
+
+
+<button onclick="location.reload()">
+
+Recommencer
+
+</button>
+
 `;
 
 }
 
+
+
+};
+
+
+
+
+
+
+function updateProgress(){
+
+
+let pourcentage=Math.round(
+
+((current+1)/questions.length)*100
+
+);
+
+
+
+let barre=document.getElementById("progress-bar");
+
+
+barre.style.width=pourcentage+"%";
+
+
+barre.innerHTML=pourcentage+"%";
+
+
 }
+
+
+
+
 
 showQuestion();
 
+
+
 </script>
+
+
+</body>
+
+</html>
+
+<h2> Avec  Aggoune Khelifa  </h2> et bon courage a toi 
+ <p class="texte-3d">
+    Je ne veux pas me réveiller 
+    <span class="blink highlight-rich">*-riche-❤️‍🔥💰*</span> 
+    et regretter d’avoir été 
+    <span class="blink highlight-poor">*😢 -pauvre-😢*</span> 
+    en ce qui compte vraiment.
+  </p>
+
+  <footer>
+    © Aggoune Khelifa - Tous droits réservés ❤️
+  </footer>
 
 </body>
 </html>
+
+ <div class="contact">
+    <p>📧 Email : <a href="mailto:manageraggounekhelifa@gmail.com">manageraggounekhelifa@gmail.com</a></p>
+    <p>📞 Téléphone : +33 745331145 </p>
+  </div>
+      
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js" integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous"></script>
+    <script>anchors.add();</script>
