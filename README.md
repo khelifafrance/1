@@ -1,6 +1,5 @@
 
 <html lang="fr">
-
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,7 +10,7 @@
 
 body{
     font-family: Arial, sans-serif;
-    background:#704949;
+    background:#4b4848;
     text-align:center;
 }
 
@@ -1509,6 +1508,4 @@ showQuestion();
     <p>📞 Téléphone : +33 745331145 </p>
   </div>
       
-    </div>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js" integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous"></script>
-    <script>anchors.add();</script>
+  
